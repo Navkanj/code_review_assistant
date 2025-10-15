@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Code Review Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="header-container">
+      <h1>Code Review Assistant</h1>
+      <p>Upload your code and get automated review suggestions</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="upload-section card">
+      <h2>Upload Your Code</h2>
+      <form action="/upload" enctype="multipart/form-data" method="post">
+        <input name="file" type="file" class="file-input">
+        <button type="submit" class="btn-primary">Upload & Review</button>
+      </form>
+    </section>
+
+    <section class="reports-section card">
+      <h2>Existing Reports</h2>
+      <ul id="reports" class="reports-list"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Code Review Assistant</p>
+  </footer>
+
+  <script>
+    async function loadReports() {
+      const res = await fetch('/api/reviews');
+      const data = await res.json();
+      const list = document.getElementById('reports');
+      list.innerHTML = '';
+      data.reports.forEach(r => {
+        const li = document.createElement('li');
+        const id = r.replace('_report.txt', '');
+        li.innerHTML = `<a href="/report/${id}" class="report-link">${id}</a>`;
+        list.appendChild(li);
+      });
+    }
+    loadReports();
+  </script>
+</body>
+
+</html>
